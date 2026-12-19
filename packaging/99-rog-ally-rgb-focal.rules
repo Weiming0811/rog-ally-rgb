@@ -1,0 +1,2 @@
+SUBSYSTEM=="hidraw", ATTRS{bInterfaceNumber}=="02", ENV{.rog_ally_rgb_interface}="1"
+SUBSYSTEM=="hidraw", ENV{.rog_ally_rgb_interface}=="1", KERNELS=="0003:0B05:1ABE.*", GROUP="plugdev", MODE="0660", TAG+="uaccess"

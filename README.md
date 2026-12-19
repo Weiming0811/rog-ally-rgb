@@ -1,9 +1,15 @@
 # ROG Ally RGB 控制器
 
-适用于原版 **ROG Ally RC71L**（USB VID/PID 0b05:1abe）；构建环境 Ubuntu 22.04 amd64、Qt 5。
-目前息屏联动针对 X11 的实际 DPMS 状态。未验证 Wayland、Ally X、Ubuntu 20.04 或其他机型。软件不会调整系统息屏时间、控制器按键映射或写入固件更新。
+适用于原版 **ROG Ally RC71L**（USB VID/PID 0b05:1abe）；提供 Ubuntu 20.04 与 22.04 amd64 安装包，使用 Qt 5。
+目前息屏联动针对 X11 的实际 DPMS 状态。未验证 Wayland、Ally X 或其他机型。软件不会调整系统息屏时间、控制器按键映射或写入固件更新。
 
-## 安装
+## Ubuntu 20.04 安装
+
+    sudo apt install ./rog-ally-rgb_1.1.1+focal1_amd64.deb
+
+已在原版 ROG Ally 的 Ubuntu 20.04 上验证安装、卸载、重装，且重装后可从应用菜单启动。20.04 使用 Python 3.8 自带模块，不用执行 --setup。安装后在「显示应用程序」中搜索 RGB，图标为深色底、蓝粉双灯环。20.04 使用设备原始 RGB 接口，不需要内核模块移植；需让桌面用户属于 plugdev。
+
+## Ubuntu 22.04 安装
 
 从 GitHub Releases 下载 deb 和 SHA256SUMS。在下载目录执行：
 
@@ -29,6 +35,7 @@
 ## 从源码构建
 
     sudo apt install build-essential cmake qtbase5-dev dpkg-dev
-    ./packaging/build-deb.sh
+    ./packaging/build-deb.sh jammy   # Ubuntu 22.04
+    ./packaging/build-deb.sh focal   # 在 Ubuntu 20.04 构建
 
-安装包和校验值写入 dist/。本仓库只包含控制器源码与构建文件，不附带本机灯效配置或第三方依赖源码。RGB 后端调用 [Handheld Daemon 2.6.0](https://pypi.org/project/hhd/2.6.0/) 的 HID 库。
+安装包和校验值写入 dist/。本仓库只包含控制器源码与构建文件，不附带本机灯效配置或第三方依赖源码。22.04 RGB 后端调用 [Handheld Daemon 2.6.0](https://pypi.org/project/hhd/2.6.0/) 的 HID 库。
