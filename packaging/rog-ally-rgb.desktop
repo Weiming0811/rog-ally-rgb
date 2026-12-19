@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ROG Ally RGB Controller
+Name[zh_CN]=ROG Ally RGB 控制器
+Exec=/usr/bin/rog-ally-rgb-gui
+Icon=preferences-desktop-color
+Terminal=false
+Categories=Utility;Settings;

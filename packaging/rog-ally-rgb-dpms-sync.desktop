@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ROG Ally RGB screen sync
+Name[zh_CN]=ROG Ally RGB 息屏联动
+Exec=/usr/bin/rog-ally-rgb --watch-screen
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

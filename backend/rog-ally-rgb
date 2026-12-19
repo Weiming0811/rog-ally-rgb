@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+venv="${XDG_DATA_HOME:-$HOME/.local/share}/rog-ally-rgb/venv"
+if [ "${1:-}" = "--setup" ]; then
+    [ "$#" -eq 1 ] && [ "$(id -u)" -ne 0 ] || {
+        echo 'Run --setup as your desktop user, not with sudo.' >&2; exit 1;
+    }
+    /usr/bin/python3 -m venv "$venv"
+    exec "$venv/bin/python" -m pip install --disable-pip-version-check 'hhd==2.6.0'
+fi
+if [ ! -x "$venv/bin/python" ]; then
+    echo 'Initialize the RGB backend with: /usr/bin/rog-ally-rgb --setup' >&2
+    exit 1
+fi
+exec "$venv/bin/python" /usr/lib/rog-ally-rgb/rog_ally_rgb.py "$@"
