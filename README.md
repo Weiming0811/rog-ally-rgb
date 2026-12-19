@@ -8,8 +8,10 @@
 从 GitHub Releases 下载 deb 和 SHA256SUMS。在下载目录执行：
 
     sha256sum -c SHA256SUMS
-    sudo apt install ./rog-ally-rgb_1.1.0_amd64.deb
+    sudo apt install ./rog-ally-rgb_1.1.1_amd64.deb
     /usr/bin/rog-ally-rgb --setup
+
+安装后可直接从「显示应用程序」打开 ROG Ally RGB 控制器，图标是深色底、蓝粉双灯环。不需要手动创建快捷方式。
 
 最后一条用桌面用户运行，不要加 sudo。它在用户的专用 Python 环境安装固定版本 HHD 2.6.0，不会开启 Handheld Daemon 服务。不改用系统 pip，也不在 apt 安装期间联网装 Python 包。若 evdev 需要编译，补装 python3-dev 与 gcc。
 

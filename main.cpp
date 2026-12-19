@@ -10,6 +10,7 @@
 #include <QFont>
 #include <QFrame>
 #include <QHBoxLayout>
+#include <QIcon>
 #include <QLabel>
 #include <QPainter>
 #include <QProcess>
@@ -333,6 +334,8 @@ private:
 
 int main(int argc, char **argv) {
     QApplication app(argc, argv);
+    QApplication::setDesktopFileName(QStringLiteral("io.github.Weiming0811.ROGAllyRGB"));
+    QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("rog-ally-rgb")));
     QApplication::setApplicationName("ROG Ally RGB Controller");
     QApplication::setOrganizationName("ROG Ally Tools");
     MainWindow window;

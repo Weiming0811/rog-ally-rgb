@@ -10,14 +10,17 @@ root="$tmp/pkg"
 install -Dm755 "$tmp/build/rog-ally-rgb-gui" "$root/usr/bin/rog-ally-rgb-gui"
 install -Dm755 "$src/backend/rog-ally-rgb" "$root/usr/bin/rog-ally-rgb"
 install -Dm644 "$src/backend/rog_ally_rgb.py" "$root/usr/lib/rog-ally-rgb/rog_ally_rgb.py"
-install -Dm644 "$src/packaging/rog-ally-rgb.desktop" "$root/usr/share/applications/rog-ally-rgb.desktop"
+install -Dm644 "$src/packaging/io.github.Weiming0811.ROGAllyRGB.desktop" "$root/usr/share/applications/io.github.Weiming0811.ROGAllyRGB.desktop"
+for size in 48 256; do
+    install -Dm644 "$src/packaging/icons/rog-ally-rgb-$size.png" "$root/usr/share/icons/hicolor/${size}x${size}/apps/rog-ally-rgb.png"
+done
 install -Dm644 "$src/packaging/rog-ally-rgb-dpms-sync.desktop" "$root/etc/xdg/autostart/rog-ally-rgb-dpms-sync.desktop"
 install -Dm644 "$src/packaging/99-rog-ally-rgb.rules" "$root/lib/udev/rules.d/99-rog-ally-rgb.rules"
 install -Dm644 "$src/README.md" "$root/usr/share/doc/rog-ally-rgb/README.md"
 mkdir -p "$root/DEBIAN"
 cat > "$root/DEBIAN/control" <<'EOF'
 Package: rog-ally-rgb
-Version: 1.1.0
+Version: 1.1.1
 Section: utils
 Priority: optional
 Architecture: amd64
@@ -29,5 +32,5 @@ Description: Desktop joystick-ring RGB control for the original ROG Ally
  The per-user Handheld Daemon library is installed separately with --setup.
 EOF
 mkdir -p "$src/dist"
-dpkg-deb --root-owner-group --build "$root" "$src/dist/rog-ally-rgb_1.1.0_amd64.deb"
-(cd "$src/dist"; sha256sum rog-ally-rgb_1.1.0_amd64.deb > SHA256SUMS)
+dpkg-deb --root-owner-group --build "$root" "$src/dist/rog-ally-rgb_1.1.1_amd64.deb"
+(cd "$src/dist"; sha256sum rog-ally-rgb_1.1.1_amd64.deb > SHA256SUMS)

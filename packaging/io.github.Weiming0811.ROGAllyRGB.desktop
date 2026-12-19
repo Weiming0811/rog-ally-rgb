@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ROG Ally RGB Controller
+Name[zh_CN]=ROG Ally RGB 控制器
+Exec=/usr/bin/rog-ally-rgb-gui
+Icon=rog-ally-rgb
+Terminal=false
+Categories=Utility;
+StartupWMClass=rog-ally-rgb-gui
+Keywords=ROG;Ally;RGB;Aura;Joystick;
+Keywords[zh_CN]=摇杆灯;灯光;RGB;ROG;
